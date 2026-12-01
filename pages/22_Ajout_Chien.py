@@ -81,15 +81,15 @@ with st.form("form_chien"):
         "Cane Corso",
         "Husky Sibérien",
         "Autre"
-]
+    ]
 
-race = st.selectbox("Race", LISTE_RACES)
-    sexe = st.selectbox("Sexe", ["Mâle", "Femelle", "Inconnu"])
-    date_naissance = st.date_input(
-    "Date de naissance",
-    value=None,
-    format="DD/MM/YYYY"
-)
+    race = st.selectbox("Race", LISTE_RACES)
+        sexe = st.selectbox("Sexe", ["Mâle", "Femelle", "Inconnu"])
+        date_naissance = st.date_input(
+        "Date de naissance",
+        value=None,
+        format="DD/MM/YYYY"
+    )
 
     st.subheader("Identification")
     numero_puce = st.text_input("Numéro de puce (15 chiffres)")
@@ -98,9 +98,9 @@ race = st.selectbox("Race", LISTE_RACES)
     st.subheader("Santé")
     vaccins = st.text_input("Vaccins")
     date_vaccin = st.date_input(
-    "Date du dernier vaccin",
-    value=None,
-    format="DD/MM/YYYY"
+        "Date du dernier vaccin",
+        value=None,
+        format="DD/MM/YYYY"
 )
 
     st.subheader("Activité & remarques")
