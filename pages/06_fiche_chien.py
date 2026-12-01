@@ -167,6 +167,7 @@ if st.button("💾 Enregistrer"):
         "identification": identification,
         "vaccins": vaccins,
         "date_vaccin": date_vaccin.isoformat() if date_vaccin else None,
+        "date_TCS":
         "activite": activite,
         "remarques": remarques,
         "age": age,
