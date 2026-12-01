@@ -56,10 +56,7 @@ if proprietaire_nom != "Sélectionner un propriétaire":
         for m in membres
         if f"{m['nom']} {m['prenom']}" == proprietaire_nom
     )
-if submit:
-       if proprietaire_nom == "Sélectionner un propriétaire":
-        st.error("❌ Veuillez sélectionner un propriétaire.")
-        st.stop() 
+
 # ---------------------------------------------------------
 # Validation numéro de puce (15 chiffres)
 # ---------------------------------------------------------
@@ -141,7 +138,9 @@ with st.form("form_chien"):
 # TRAITEMENT APRÈS LE FORMULAIRE
 # ---------------------------------------------------------
 if submit:
-
+    if proprietaire_nom == "Sélectionner un propriétaire":
+        st.error("❌ Veuillez sélectionner un propriétaire.")
+        st.stop()
     # Vérification numéro de puce
     if not valide_puce(numero_puce):
         st.error("❌ Le numéro de puce doit contenir exactement 15 chiffres.")
