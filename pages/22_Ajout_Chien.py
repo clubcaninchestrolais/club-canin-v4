@@ -105,6 +105,11 @@ with st.form("form_chien"):
         value=None,
         format="DD/MM/YYYY"
     )
+    date_tcs = st.date_input(
+        "Date du TCS",
+        value=None,
+        format="DD/MM/YYYY"
+    )
 
     st.subheader("Activité & remarques")
     activite = st.selectbox("Activité", ["OBE", "AGI", "OBE/AGI"])
