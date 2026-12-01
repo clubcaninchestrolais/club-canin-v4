@@ -1,6 +1,6 @@
 import streamlit as st
 from supabase_rest import supabase, log_action
-
+from datetime import date
 # 🔒 Sécurité : vérifier la session AVANT tout
 if "connected" not in st.session_state or not st.session_state["connected"]:
     st.switch_page("pages/login.py")
@@ -63,6 +63,7 @@ if st.button("Ajouter le membre"):
         "police_assurance": police_assurance,
         "remarques": remarques,
         "statut": statut,
+        "date_inscription": date.today().isoformat(),
         "actif": True,
         "archive": False
 }).execute() 
