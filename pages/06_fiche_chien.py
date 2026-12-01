@@ -25,6 +25,7 @@ if "chien_id" not in st.session_state or st.session_state["chien_id"] is None:
         "identification": "",
         "vaccins": "",
         "date_vaccin": None,
+        "date_TCS": None,
         "activite": "",
         "remarques": "",
         "age": 0,
@@ -108,6 +109,11 @@ date_vaccin = (
     st.date_input("Date du dernier vaccin", chien["date_vaccin"])
     if chien.get("date_vaccin")
     else st.date_input("Date du dernier vaccin")
+)
+date_tcs = (
+    st.date_input("Date du TCS", chien["date_TCS"])
+    if chien.get("date_TCS")
+    else st.date_input("Date du TCS")
 )
 
 # ---------------------------------------------------------
