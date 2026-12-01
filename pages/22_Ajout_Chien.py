@@ -61,7 +61,11 @@ with st.form("form_chien"):
     nom = st.text_input("Nom du chien")
     race = st.text_input("Race")
     sexe = st.selectbox("Sexe", ["Mâle", "Femelle", "Inconnu"])
-    date_naissance = st.date_input("Date de naissance", format="DD/MM/YYYY")
+    date_naissance = st.date_input(
+    "Date de naissance",
+    value=None,
+    format="DD/MM/YYYY"
+)
 
     st.subheader("Identification")
     numero_puce = st.text_input("Numéro de puce (15 chiffres)")
@@ -95,7 +99,7 @@ if submit:
         "nom": nom,
         "race": race,
         "sexe": sexe,
-        "date_naissance": date_naissance.isoformat(),
+        "date_naissance": date_naissance.isoformat() if date_naissance else None,
         "numero_puce": numero_puce.replace(" ", ""),
         "identification": identification,
         "vaccins": vaccins,
