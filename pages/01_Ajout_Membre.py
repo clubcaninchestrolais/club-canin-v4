@@ -50,21 +50,21 @@ if st.button("Ajouter le membre"):
         st.stop()
 
     # Insertion du membre
-   nouveau = supabase.table("membres").insert({
-    "prenom": prenom,
-    "nom": nom,
-    "email": email,
-    "telephone": telephone,
-    "telephone2": telephone2,
-    "adresse": adresse,
-    "code_postal": code_postal,
-    "ville": ville,
-    "assurance": assurance,
-    "police_assurance": police_assurance,
-    "remarques": remarques,
-    "statut": statut,
-    "actif": True,
-    "archive": False
+    nouveau = supabase.table("membres").insert({
+        "prenom": prenom,
+        "nom": nom,
+        "email": email,
+        "telephone": telephone,
+        "telephone2": telephone2,
+        "adresse": adresse,
+        "code_postal": code_postal,
+        "ville": ville,
+        "assurance": assurance,
+        "police_assurance": police_assurance,
+        "remarques": remarques,
+        "statut": statut,
+        "actif": True,
+        "archive": False
 }).execute() 
 
     if not nouveau.data:
