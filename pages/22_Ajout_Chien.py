@@ -73,7 +73,11 @@ with st.form("form_chien"):
 
     st.subheader("Santé")
     vaccins = st.text_input("Vaccins")
-    date_vaccin = st.date_input("Date du dernier vaccin", format="DD/MM/YYYY")
+    date_vaccin = st.date_input(
+    "Date du dernier vaccin",
+    value=None,
+    format="DD/MM/YYYY"
+)
 
     st.subheader("Activité & remarques")
     activite = st.selectbox("Activité", ["OBE", "AGI", "OBE/AGI"])
@@ -103,7 +107,7 @@ if submit:
         "numero_puce": numero_puce.replace(" ", ""),
         "identification": identification,
         "vaccins": vaccins,
-        "date_vaccin": date_vaccin.isoformat(),
+        "date_vaccin": date_vaccin.isoformat() if date_vaccin else None,
         "activite": activite,
         "remarques": remarques,
         "photo_url": photo_url,
