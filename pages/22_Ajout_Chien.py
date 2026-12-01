@@ -84,11 +84,14 @@ with st.form("form_chien"):
     ]
 
     race = st.selectbox("Race", LISTE_RACES)
-        sexe = st.selectbox("Sexe", ["Mâle", "Femelle", "Inconnu"])
-        date_naissance = st.date_input(
-        "Date de naissance",
-        value=None,
-        format="DD/MM/YYYY"
+    sexe = st.selectbox(
+        "Sexe",
+        ["Mâle", "Femelle", "Inconnu"]
+    )
+    date_naissance = st.date_input(
+            "Date de naissance",
+            value=None,
+            format="DD/MM/YYYY"
     )
 
     st.subheader("Identification")
@@ -101,7 +104,7 @@ with st.form("form_chien"):
         "Date du dernier vaccin",
         value=None,
         format="DD/MM/YYYY"
-)
+    )
 
     st.subheader("Activité & remarques")
     activite = st.selectbox("Activité", ["OBE", "AGI", "OBE/AGI"])
