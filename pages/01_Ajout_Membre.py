@@ -23,7 +23,19 @@ nom = st.text_input("Nom")
 prenom = st.text_input("Prénom")
 email = st.text_input("Email")
 telephone = st.text_input("Téléphone")
+telephone2 = st.text_input("Téléphone 2")
 
+adresse = st.text_input("Adresse")
+
+code_postal = st.text_input("Code postal")
+
+ville = st.text_input("Ville")
+
+assurance = st.text_input("Assurance")
+
+police_assurance = st.text_input("N° police assurance")
+
+remarques = st.text_area("Remarques")
 statut = st.selectbox(
     "Statut du membre",
     ["normal", "benevole"]
@@ -38,13 +50,22 @@ if st.button("Ajouter le membre"):
         st.stop()
 
     # Insertion du membre
-    nouveau = supabase.table("membres").insert({
-        "prenom": prenom,
-        "nom": nom,
-        "email": email,
-        "telephone": telephone,
-        "statut": statut
-    }).execute()
+   nouveau = supabase.table("membres").insert({
+    "prenom": prenom,
+    "nom": nom,
+    "email": email,
+    "telephone": telephone,
+    "telephone2": telephone2,
+    "adresse": adresse,
+    "code_postal": code_postal,
+    "ville": ville,
+    "assurance": assurance,
+    "police_assurance": police_assurance,
+    "remarques": remarques,
+    "statut": statut,
+    "actif": True,
+    "archive": False
+}).execute() 
 
     if not nouveau.data:
         st.error("Erreur lors de l'ajout du membre.")
