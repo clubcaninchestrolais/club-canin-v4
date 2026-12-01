@@ -39,10 +39,27 @@ membres = (
 )
 
 membres = sorted(membres, key=lambda m: (m["nom"].lower(), m["prenom"].lower()))
-liste_affichage = [f"{m['nom']} {m['prenom']}" for m in membres]
-proprietaire_nom = st.selectbox("Propriétaire du chien", liste_affichage)
-id_membre = next(m["id"] for m in membres if f"{m['nom']} {m['prenom']}" == proprietaire_nom)
+liste_affichage = [""] + [
+    f"{m['nom']} {m['prenom']}"
+    for m in membres
+]
 
+proprietaire_nom = st.selectbox(
+    "Propriétaire du chien",
+    liste_affichage
+)
+id_membre = None
+
+if proprietaire_nom:
+    id_membre = next(
+        m["id"]
+        for m in membres
+        if f"{m['nom']} {m['prenom']}" == proprietaire_nom
+    )
+if submit:
+    if not proprietaire_nom:
+        st.error("❌ Veuillez sélectionner un propriétaire.")
+        st.stop()
 # ---------------------------------------------------------
 # Validation numéro de puce (15 chiffres)
 # ---------------------------------------------------------
