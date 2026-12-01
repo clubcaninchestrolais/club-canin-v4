@@ -110,10 +110,10 @@ date_vaccin = (
     if chien.get("date_vaccin")
     else st.date_input("Date du dernier vaccin")
 )
-date_tcs = (
-    st.date_input("Date du TCS", chien["date_TCS"])
-    if chien.get("date_TCS")
-    else st.date_input("Date du TCS")
+date_tcs = st.date_input(
+    "Date du TCS",
+    value=chien.get("date_TCS"),
+    format="DD/MM/YYYY"
 )
 
 # ---------------------------------------------------------
