@@ -60,27 +60,27 @@ with st.form("form_chien"):
     st.subheader("Informations générales")
     nom = st.text_input("Nom du chien")
     LISTE_RACES = [
-    "",
-    "Berger Allemand",
-    "Berger Belge Malinois",
-    "Berger Belge Groenendael",
-    "Berger Belge Tervueren",
-    "Berger Australien",
-    "Border Collie",
-    "Labrador Retriever",
-    "Golden Retriever",
-    "Rottweiler",
-    "Dobermann",
-    "Boxer",
-    "Beagle",
-    "Caniche",
-    "Cocker Anglais",
-    "Jack Russell Terrier",
-    "Teckel",
-    "Chihuahua",
-    "Cane Corso",
-    "Husky Sibérien",
-    "Autre"
+        "",
+        "Berger Allemand",
+        "Berger Belge Malinois",
+        "Berger Belge Groenendael",
+        "Berger Belge Tervueren",
+        "Berger Australien",
+        "Border Collie",
+        "Labrador Retriever",
+        "Golden Retriever",
+        "Rottweiler",
+        "Dobermann",
+        "Boxer",
+        "Beagle",
+        "Caniche",
+        "Cocker Anglais",
+        "Jack Russell Terrier",
+        "Teckel",
+        "Chihuahua",
+        "Cane Corso",
+        "Husky Sibérien",
+        "Autre"
 ]
 
 race = st.selectbox("Race", LISTE_RACES)
