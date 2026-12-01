@@ -156,6 +156,7 @@ if submit:
         "identification": identification,
         "vaccins": vaccins,
         "date_vaccin": date_vaccin.isoformat() if date_vaccin else None,
+        "date_TCS":date_tcs.isoformat() if date_tcs else None,
         "activite": activite,
         "remarques": remarques,
         "photo_url": photo_url,
