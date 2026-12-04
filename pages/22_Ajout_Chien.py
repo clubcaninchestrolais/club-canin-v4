@@ -75,12 +75,14 @@ with st.form("form_chien"):
     nom = st.text_input("Nom du chien")
     LISTE_RACES = [
         "",
+        "Akita",
         "Berger Allemand",
         "Berger Belge Malinois",
         "Berger Belge Groenendael",
         "Berger Belge Tervueren",
         "Berger Australien",
         "Border Collie",
+        "Bouledogue",
         "Braque de Weamar",
         "Labrador Retriever",
         "Golden Retriever",
