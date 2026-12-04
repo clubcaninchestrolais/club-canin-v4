@@ -15,7 +15,10 @@ hide_streamlit_menu()
 menu_lateral()
 
 st.title("Liste des membres")
-
+# Bouton ajouter membre — version correcte
+if st.button("➕ Ajouter un membre"):
+    st.session_state["membre_id"] = None
+    st.switch_page("pages/01_Ajout_Membre.py")
 # Charger uniquement les membres actifs
 membres = (
     supabase.table("membres")
