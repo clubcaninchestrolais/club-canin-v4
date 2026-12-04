@@ -16,7 +16,9 @@ hide_streamlit_menu()
 menu_lateral()
 
 st.title("Liste des chiens actifs")
-
+if st.button("➕ Ajouter un chien"):
+    st.session_state["membre_id"] = None
+    st.switch_page("pages/22_Ajout_Chien.py")
 # Charger uniquement les chiens NON archivés
 chiens = (
     supabase.table("chiens")
@@ -118,8 +120,4 @@ for index, chien in enumerate(chiens):
         st.switch_page("pages/06_fiche_chien.py")
 
 st.markdown("---")
-
-if st.button("➕ Ajouter un chien"):
-    st.session_state["membre_id"] = None
-    st.switch_page("pages/22_Ajout_Chien.py")
 
