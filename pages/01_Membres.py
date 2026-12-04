@@ -86,7 +86,3 @@ for index, membre in enumerate(membres):
 
 st.markdown("---")
 
-# Bouton ajouter membre — version correcte
-if st.button("➕ Ajouter un membre"):
-    st.session_state["membre_id"] = None
-    st.switch_page("pages/01_Ajout_Membre.py")
