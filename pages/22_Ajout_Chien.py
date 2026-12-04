@@ -81,6 +81,7 @@ with st.form("form_chien"):
         "Berger Belge Tervueren",
         "Berger Australien",
         "Border Collie",
+        "Brake de Weamer",
         "Labrador Retriever",
         "Golden Retriever",
         "Rottweiler",
