@@ -40,7 +40,12 @@ seances = [
     and len(s["date_seance"]) == 10
     and s["date_seance"] >= today
 ]
+seances_jour = [
+    s for s in seances
+    if s["date_seance"] == today
+]
 
+st.info(f"{len(seances_jour)} séance(s) trouvée(s) aujourd'hui.")
 if not seances:
     st.warning("Aucune séance future active trouvée.")
     st.stop()
