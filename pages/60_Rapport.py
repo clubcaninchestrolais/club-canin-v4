@@ -131,7 +131,104 @@ with col3:
     """, unsafe_allow_html=True)
 
 st.markdown("---")
+# ---------------------------------------------------------
+# 🚨 ALERTES DU CLUB
+# ---------------------------------------------------------
+from datetime import timedelta
 
+st.subheader("🚨 Alertes du club")
+
+today = date.today()
+today_str = today.isoformat()
+date_limite = (today + timedelta(days=30)).isoformat()
+
+# ---------------------------------------------------------
+# Cotisations expirées
+# ---------------------------------------------------------
+try:
+    cotisations = supabase.table("cotisations").select("*").execute().data
+
+    cotisations_expirees = [
+        c for c in cotisations
+        if c.get("date_expiration")
+        and c["date_expiration"] < today_str
+    ]
+
+    cotisations_bientot = [
+        c for c in cotisations
+        if c.get("date_expiration")
+        and today_str <= c["date_expiration"] <= date_limite
+    ]
+
+    if cotisations_expirees:
+        st.error(
+            f"⚠ {len(cotisations_expirees)} cotisation(s) expirée(s)"
+        )
+
+    if cotisations_bientot:
+        st.warning(
+            f"⚠ {len(cotisations_bientot)} cotisation(s) expirent dans les 30 prochains jours"
+        )
+
+except Exception:
+    st.warning("Impossible de vérifier les cotisations.")
+
+# ---------------------------------------------------------
+# Chiens sans puce
+# ---------------------------------------------------------
+try:
+    chiens = supabase.table("chiens").select("*").execute().data
+
+    chiens_sans_puce = [
+        c for c in chiens
+        if not c.get("numero_puce")
+    ]
+
+    if chiens_sans_puce:
+        st.warning(
+            f"🐶 {len(chiens_sans_puce)} chien(s) sans numéro de puce"
+        )
+
+except Exception:
+    st.warning("Impossible de vérifier les numéros de puce.")
+
+# ---------------------------------------------------------
+# Chiens sans TCS
+# ---------------------------------------------------------
+try:
+    chiens_sans_tcs = [
+        c for c in chiens
+        if not c.get("date_TCS")
+    ]
+
+    if chiens_sans_tcs:
+        st.info(
+            f"📅 {len(chiens_sans_tcs)} chien(s) sans date TCS"
+        )
+
+except Exception:
+    st.warning("Impossible de vérifier les dates TCS.")
+
+# ---------------------------------------------------------
+# Abonnements terminés
+# ---------------------------------------------------------
+try:
+    abonnements = supabase.table("abonnements").select("*").execute().data
+
+    abonnements_termines = [
+        a for a in abonnements
+        if a.get("seances_restantes") == 0
+    ]
+
+    if abonnements_termines:
+        st.warning(
+            f"🎫 {len(abonnements_termines)} abonnement(s) terminé(s)"
+        )
+
+except Exception:
+    st.warning("Impossible de vérifier les abonnements.")
+
+st.markdown("---")
 # ---------------------------------------------------------
 # 💰 SYNTHÈSE FINANCIÈRE
 # ---------------------------------------------------------
