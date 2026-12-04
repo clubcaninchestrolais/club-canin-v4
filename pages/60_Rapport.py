@@ -2,7 +2,7 @@ import streamlit as st
 from securite import securite_admin
 securite_admin()
 
-from datetime import datetime
+from datetime import datetime, date, timedelta
 from supabase_rest import supabase
 import pandas as pd
 import altair as alt
@@ -134,7 +134,6 @@ st.markdown("---")
 # ---------------------------------------------------------
 # 🚨 ALERTES DU CLUB
 # ---------------------------------------------------------
-from datetime import timedelta
 
 st.subheader("🚨 Alertes du club")
 
