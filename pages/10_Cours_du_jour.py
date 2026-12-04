@@ -49,7 +49,10 @@ st.info(f"{len(seances_jour)} séance(s) trouvée(s) aujourd'hui.")
 if not seances:
     st.warning("Aucune séance future active trouvée.")
     st.stop()
-
+for s in seances_jour:
+    st.write(
+        f"Séance ID={s['id']} | Cours ID={s['cours_id']} | Date={s['date_seance']}"
+    )
 # Prendre la première séance future
 seance = seances[0]
 
