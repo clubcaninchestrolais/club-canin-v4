@@ -54,7 +54,22 @@ for s in seances_jour:
         f"Séance ID={s['id']} | Cours ID={s['cours_id']} | Date={s['date_seance']}"
     )
 # Prendre la première séance future
-seance = seances[0]
+# Séances du jour
+
+seances_jour = [
+    s for s in seances
+    if s["date_seance"] == today
+]
+
+if not seances_jour:
+    st.warning("Aucune séance aujourd'hui.")
+    st.stop()
+
+seance = st.selectbox(
+    "Choisir une séance",
+    seances_jour,
+    format_func=lambda s: f"Cours ID {s['cours_id']} - {s['date_seance']}"
+)
 
 st.subheader(f"Séance du {seance['date_seance']}")
 
