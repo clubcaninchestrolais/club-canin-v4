@@ -158,7 +158,16 @@ try:
         if c.get("date_expiration")
         and today_str <= c["date_expiration"] <= date_limite
     ]
+    # Cotisations non payées
+    cotisations_impayees = [
+        c for c in cotisations
+        if c.get("paye") is False
+    ]
 
+    if cotisations_impayees:
+        st.error(
+            f"💳 {len(cotisations_impayees)} cotisation(s) non payée(s)"
+        )
     if cotisations_expirees:
         st.error(
             f"⚠ {len(cotisations_expirees)} cotisation(s) expirée(s)"
